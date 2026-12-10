@@ -9,7 +9,10 @@ const upload = multer({ dest: 'uploads/' });
  
 app.use(cors());
 app.use(express.json());
-app.use(express.static('public')); // Frontend load karne ke liye
+app.use(express.static(__dirname));
+app.get("/", (req, res) => {
+  res.sendFile(__dirname + "/index.html");
+});
  
 let isRunning = false; 
 let currentApi = null;
